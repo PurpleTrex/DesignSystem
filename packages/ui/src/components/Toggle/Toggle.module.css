@@ -1,0 +1,83 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.wrapper.disabled { opacity: 0.5; cursor: not-allowed; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+}
+
+.labelLeft { flex-direction: row-reverse; justify-content: flex-end; }
+
+.track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-emphasis);
+  transition: background-color var(--duration-normal) var(--ease-default);
+  cursor: pointer;
+}
+
+.size-sm { width: 2rem;    height: 1.125rem; }
+.size-md { width: 2.75rem; height: 1.5rem; }
+.size-lg { width: 3.25rem; height: 1.75rem; }
+
+.input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  margin: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.input:disabled { cursor: not-allowed; }
+
+.input:checked ~ .thumb { transform: translateX(100%); }
+
+.size-sm .input:checked ~ .thumb { transform: translateX(calc(2rem - 1.125rem)); }
+.size-md .input:checked ~ .thumb { transform: translateX(calc(2.75rem - 1.5rem)); }
+.size-lg .input:checked ~ .thumb { transform: translateX(calc(3.25rem - 1.75rem)); }
+
+.track:has(.input:checked) { background-color: var(--color-accent); }
+
+.thumb {
+  position: absolute;
+  left: 0.1875rem;
+  background: white;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--duration-normal) var(--ease-spring);
+  pointer-events: none;
+}
+
+.size-sm .thumb { width: 0.75rem;  height: 0.75rem; }
+.size-md .thumb { width: 1.125rem; height: 1.125rem; }
+.size-lg .thumb { width: 1.375rem; height: 1.375rem; }
+
+.input:focus-visible ~ .thumb {
+  box-shadow: 0 0 0 3px var(--color-accent-subtle);
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.helperText {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin: 0;
+}

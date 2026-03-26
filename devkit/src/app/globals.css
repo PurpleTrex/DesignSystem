@@ -1,0 +1,56 @@
+/* ---------------------------------------------------------------
+   DevKit Global Styles
+   All design values come from @yourorg/ui tokens.
+   This file only handles base resets and layout.
+--------------------------------------------------------------- */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Smooth scrolling (respects prefers-reduced-motion via tokens) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible styles for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Remove default focus ring for mouse users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Sensible media defaults */
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Remove list styles on ul/ol with a class (used by components) */
+ul[class],
+ol[class] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

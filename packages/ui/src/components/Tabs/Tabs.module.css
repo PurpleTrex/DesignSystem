@@ -1,0 +1,116 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tablist {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Line variant */
+.variant-line {
+  border-bottom: 1px solid var(--color-border);
+  gap: 0;
+}
+
+.variant-line .tab {
+  padding: var(--space-2) var(--space-4);
+  border-radius: 0;
+  margin-bottom: -1px;
+}
+
+/* Pill variant */
+.variant-pill {
+  background-color: var(--color-bg-muted);
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+}
+
+/* Enclosed variant */
+.variant-enclosed {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-1);
+}
+
+/* Tab button */
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-default);
+  outline: none;
+  z-index: 1;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.tab:hover:not(.tabDisabled) { color: var(--color-text-primary); }
+
+.tabActive { color: var(--color-text-primary); }
+
+.variant-line .tabActive { color: var(--color-accent); }
+
+.tabDisabled { opacity: 0.4; cursor: not-allowed; }
+
+.tabIcon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tabBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 var(--space-1);
+  background-color: var(--color-bg-emphasis);
+  color: var(--color-text-secondary);
+  font-size: 0.625rem;
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-full);
+}
+
+/* Animated backgrounds */
+.tabBg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-bg-base);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+  z-index: -1;
+}
+
+.tabUnderline {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--color-accent);
+  border-radius: 1px 1px 0 0;
+}
+
+/* Panel */
+.panel {
+  outline: none;
+}

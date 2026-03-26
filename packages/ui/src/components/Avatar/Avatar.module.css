@@ -1,0 +1,60 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  background-color: var(--color-bg-muted);
+  border: 1.5px solid var(--color-border);
+  font-family: var(--font-sans);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-inverted);
+  user-select: none;
+}
+
+/* Sizes */
+.size-xs { width: 1.5rem;  height: 1.5rem;  font-size: 0.5rem; }
+.size-sm { width: 2rem;    height: 2rem;    font-size: 0.625rem; }
+.size-md { width: 2.5rem;  height: 2.5rem;  font-size: 0.75rem; }
+.size-lg { width: 3rem;    height: 3rem;    font-size: 0.875rem; }
+.size-xl { width: 4rem;    height: 4rem;    font-size: 1rem; }
+
+/* Shapes */
+.shape-circle { border-radius: var(--radius-full); }
+.shape-square { border-radius: var(--radius-md); }
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.initials {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Status dot */
+.statusDot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28%;
+  height: 28%;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-bg-base);
+}
+
+.status-online  { background-color: var(--color-success); }
+.status-offline { background-color: var(--color-text-muted); }
+.status-busy    { background-color: var(--color-error); }
+.status-away    { background-color: var(--color-warning); }

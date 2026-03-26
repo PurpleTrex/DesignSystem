@@ -1,0 +1,79 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-base);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  position: relative;
+  transition:
+    box-shadow var(--duration-normal) var(--ease-default),
+    border-color var(--duration-normal) var(--ease-default);
+}
+
+/* Variants */
+.variant-default {
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.variant-outlined {
+  border: 1px solid var(--color-border-strong);
+}
+
+.variant-elevated {
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-md);
+}
+
+.variant-ghost {
+  border: none;
+  background: transparent;
+}
+
+/* States */
+.interactive {
+  cursor: pointer;
+  outline: none;
+}
+
+.interactive:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-subtle);
+}
+
+/* Slots */
+.media {
+  width: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.media img,
+.media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.header {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+}
+
+.body {}
+
+/* Padding */
+.pad-none { padding: 0; }
+.pad-sm   { padding: var(--space-3); }
+.pad-md   { padding: var(--space-4) var(--space-5); }
+.pad-lg   { padding: var(--space-6); }
